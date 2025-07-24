@@ -1,5 +1,12 @@
 Rails.application.routes.draw do
-  resources :quotes
+  root to: "pages#home"
+
+  devise_for :users
+  resources :quotes do
+    resources :line_item_dates, except: [ :index, :show ] do
+      resources :line_items, except: [ :index, :show]
+    end
+  end
   # Define your application routes per the DSL in https://guides.rubyonrails.org/routing.html
 
   # Reveal health status on /up that returns 200 if the app boots with no exceptions, otherwise 500.
